@@ -142,6 +142,22 @@
         }
         @keyframes shimmer { 0%,100% { background-position: -200% center; } 50% { background-position: 200% center; } }
 
+        .hero-latest {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+            margin-top: 18px; padding: 10px 14px; max-width: 560px;
+            border: 1px solid rgba(0, 229, 255, 0.18); border-radius: 8px;
+            background: rgba(0, 229, 255, 0.04);
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.5px;
+            color: var(--text-dim); text-decoration: none; transition: all 0.3s;
+        }
+        .hero-latest .tag { color: var(--cyan); letter-spacing: 1px; white-space: nowrap; }
+        .hero-latest .title { color: var(--text); }
+        .hero-latest i { margin-left: auto; color: var(--cyan); }
+        .hero-latest:hover {
+            border-color: var(--cyan); color: var(--text);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.12);
+        }
+
         .motto-line { text-align: center; margin-top: 16px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); opacity: 0; animation: fadeSlideUp 0.6s 1s forwards; letter-spacing: 1px; }
         .motto-line i { color: var(--cyan); margin: 0 8px; }
         .motto-terminal { position: relative; max-width: 650px; margin: 20px auto 0; background: rgba(0,8,2,0.88); border: 1px solid rgba(0,255,65,0.3); border-radius: 8px; overflow: hidden; box-shadow: 0 0 20px rgba(0,255,65,0.1),inset 0 0 30px rgba(0,0,0,0.5); opacity: 0; animation: fadeSlideUp 0.6s 1s forwards; }
@@ -674,6 +690,11 @@
                         <a href="#projects" class="btn primary">View projects <i class="fas fa-chevron-right"></i></a>
                         <a href="#contact" class="btn">Contact me <i class="fas fa-paper-plane"></i></a>
                     </div>
+                    <a href="blog/post.html?p=dit" class="hero-latest">
+                        <span class="tag">LATEST NOTE</span>
+                        <span class="title">DiT: Replacing the U-Net with a Transformer</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                     <div class="motto-terminal reveal">
                         <div class="mt-header">
                             <span class="mt-dot r"></span><span class="mt-dot y"></span><span class="mt-dot g"></span>
@@ -700,7 +721,7 @@
                     </div>
                     <div class="status-banner">
                         <div class="status-dot"></div>
-                        <span class="status-text"><span>&gt; CURRENT_STATUS:</span> Rebuilding deep learning foundations</span>
+                        <span class="status-text"><span>&gt; CURRENT_STATUS:</span> Learning DiT · diffusion transformers and video generation</span>
                     </div>
                 </div>
             </div>
@@ -810,7 +831,7 @@
                             <div class="tl-fork-head">
                                 <i class="fas fa-diagram-project"></i>
                                 <span>Parallel track · Generative AI</span>
-                                <em>VAE → Hierarchical VAE → VQ-VAE → Transformer → VQ-GAN → Diffusion</em>
+                                <em>VAE → Hierarchical VAE → VQ-VAE → Transformer → VQ-GAN → Diffusion → DiT</em>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/VAE" target="_blank" class="tl-fork-link">VAE column <i class="fas fa-arrow-right"></i></a>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion" target="_blank" class="tl-fork-link">Diffusion column <i class="fas fa-arrow-right"></i></a>
                             </div>
@@ -843,6 +864,11 @@
                                 <div class="tl-date">2026.11 · Done</div>
                                 <div class="tl-title">Diffusion · DDPM → CFG → Latent</div>
                                 <div class="tl-desc">Built unconditional DDPM (U-Net + ε prediction) from scratch, added class conditioning and CFG, a 4× SRNet upsampler, and a mini Latent Diffusion (VAE latent space + text cross-attention).</div>
+                            </div>
+                            <div class="tl-fork-item">
+                                <div class="tl-date">2026.11 · Study note</div>
+                                <div class="tl-title">DiT · Diffusion Transformer</div>
+                                <div class="tl-desc">Replacing the U-Net with a Transformer: patchify, adaLN-Zero, conditioning and CFG, extended to spatio-temporal video tokens; a diagram-rich note is now on the blog.</div>
                             </div>
                         </div>
                     </div>
@@ -1243,6 +1269,34 @@
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#0ea5e9,#a855f7);">Column overview <i class="fas fa-diagram-project"></i></a>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/blob/Diffusion/Diffusion/diffusion.md" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#a855f7,#6366f1);">Study notes <i class="fas fa-book"></i></a>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion/Diffusion" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#6366f1,#0ea5e9);">Code and Notebook <i class="fas fa-code"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project 10: DiT Learning Note -->
+                    <div class="proj-card reveal reveal-s5">
+                        <div class="proj-header" style="background:linear-gradient(135deg,#38bdf8,#6366f1);">
+                            <span class="proj-num">10</span>
+                            <i class="fas fa-diagram-project fa-2x"></i>
+                            <div class="proj-preview">
+                                <div class="preview-scan">
+                                    <i class="fas fa-diagram-project" style="position:relative;z-index:1;"></i>
+                                    <div class="scan-line"></div>
+                                </div>
+                                <span class="preview-label">DIFFUSION_TRANSFORMER</span>
+                            </div>
+                        </div>
+                        <div class="proj-body">
+                            <h3>DiT learning note · Diffusion Transformer</h3>
+                            <p>Replacing the diffusion U-Net with a Transformer: patchify, adaLN-Zero conditioning, CFG, and the spatio-temporal tokens and factorized attention used in video generation, with 4 diagrams.</p>
+                            <div class="proj-tags">
+                                <span class="proj-tag">DiT</span>
+                                <span class="proj-tag">Diffusion</span>
+                                <span class="proj-tag">Video generation</span>
+                                <span class="proj-tag">Diagrams</span>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <a href="blog/post.html?p=dit" class="proj-link" style="background:linear-gradient(135deg,#38bdf8,#6366f1);">Read note <i class="fas fa-book"></i></a>
+                                <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#6366f1,#0ea5e9);">Diffusion column <i class="fas fa-code-branch"></i></a>
                             </div>
                         </div>
                     </div>

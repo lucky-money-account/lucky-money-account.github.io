@@ -142,6 +142,22 @@
         }
         @keyframes shimmer { 0%,100% { background-position: -200% center; } 50% { background-position: 200% center; } }
 
+        .hero-latest {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+            margin-top: 18px; padding: 10px 14px; max-width: 560px;
+            border: 1px solid rgba(0, 229, 255, 0.18); border-radius: 8px;
+            background: rgba(0, 229, 255, 0.04);
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.5px;
+            color: var(--text-dim); text-decoration: none; transition: all 0.3s;
+        }
+        .hero-latest .tag { color: var(--cyan); letter-spacing: 1px; white-space: nowrap; }
+        .hero-latest .title { color: var(--text); }
+        .hero-latest i { margin-left: auto; color: var(--cyan); }
+        .hero-latest:hover {
+            border-color: var(--cyan); color: var(--text);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.12);
+        }
+
         .motto-line { text-align: center; margin-top: 16px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-dim); opacity: 0; animation: fadeSlideUp 0.6s 1s forwards; letter-spacing: 1px; }
         .motto-line i { color: var(--cyan); margin: 0 8px; }
         .motto-terminal { position: relative; max-width: 650px; margin: 20px auto 0; background: rgba(0,8,2,0.88); border: 1px solid rgba(0,255,65,0.3); border-radius: 8px; overflow: hidden; box-shadow: 0 0 20px rgba(0,255,65,0.1),inset 0 0 30px rgba(0,0,0,0.5); opacity: 0; animation: fadeSlideUp 0.6s 1s forwards; }
@@ -674,6 +690,11 @@
                         <a href="#projects" class="btn primary">查看项目 <i class="fas fa-chevron-right"></i></a>
                         <a href="#contact" class="btn">联系我 <i class="fas fa-paper-plane"></i></a>
                     </div>
+                    <a href="blog/post.html?p=dit" class="hero-latest">
+                        <span class="tag">LATEST NOTE</span>
+                        <span class="title">DiT：把扩散模型的 U-Net 换成 Transformer</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                     <div class="motto-terminal reveal">
                         <div class="mt-header">
                             <span class="mt-dot r"></span><span class="mt-dot y"></span><span class="mt-dot g"></span>
@@ -700,7 +721,7 @@
                     </div>
                     <div class="status-banner">
                         <div class="status-dot"></div>
-                        <span class="status-text"><span>&gt; CURRENT_STATUS:</span> 从头再学习深度学习基础知识</span>
+                        <span class="status-text"><span>&gt; CURRENT_STATUS:</span> 正在学习 DiT · 扩散 Transformer 与视频生成</span>
                     </div>
                 </div>
             </div>
@@ -810,7 +831,7 @@
                             <div class="tl-fork-head">
                                 <i class="fas fa-diagram-project"></i>
                                 <span>并行分支 · 生成式 AI</span>
-                                <em>VAE → 分层VAE → VQ-VAE → Transformer → VQ-GAN → Diffusion</em>
+                                <em>VAE → 分层VAE → VQ-VAE → Transformer → VQ-GAN → Diffusion → DiT</em>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/VAE" target="_blank" class="tl-fork-link">VAE 专栏 <i class="fas fa-arrow-right"></i></a>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion" target="_blank" class="tl-fork-link">Diffusion 专栏 <i class="fas fa-arrow-right"></i></a>
                             </div>
@@ -843,6 +864,11 @@
                                 <div class="tl-date">2026.11 · 已完成</div>
                                 <div class="tl-title">Diffusion · DDPM → CFG → Latent</div>
                                 <div class="tl-desc">从零实现无条件 DDPM（U-Net + ε 预测），扩展类别条件与 CFG，接入 SRNet 4× 上采样，并完成迷你 Latent Diffusion（VAE 潜空间 + 文本 Cross-Attn）。</div>
+                            </div>
+                            <div class="tl-fork-item">
+                                <div class="tl-date">2026.11 · 学习笔记</div>
+                                <div class="tl-title">DiT · Diffusion Transformer</div>
+                                <div class="tl-desc">把 U-Net 换成 Transformer：patchify、adaLN-Zero、条件注入与 CFG，再延伸到视频的时空 token；配套图文笔记已发布在博客。</div>
                             </div>
                         </div>
                     </div>
@@ -1243,6 +1269,34 @@
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#0ea5e9,#a855f7);">专栏总览 <i class="fas fa-diagram-project"></i></a>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/blob/Diffusion/Diffusion/diffusion.md" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#a855f7,#6366f1);">学习笔记 <i class="fas fa-book"></i></a>
                                 <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion/Diffusion" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#6366f1,#0ea5e9);">代码与 Notebook <i class="fas fa-code"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project 10: DiT Learning Note -->
+                    <div class="proj-card reveal reveal-s5">
+                        <div class="proj-header" style="background:linear-gradient(135deg,#38bdf8,#6366f1);">
+                            <span class="proj-num">10</span>
+                            <i class="fas fa-diagram-project fa-2x"></i>
+                            <div class="proj-preview">
+                                <div class="preview-scan">
+                                    <i class="fas fa-diagram-project" style="position:relative;z-index:1;"></i>
+                                    <div class="scan-line"></div>
+                                </div>
+                                <span class="preview-label">DIFFUSION_TRANSFORMER</span>
+                            </div>
+                        </div>
+                        <div class="proj-body">
+                            <h3>DiT 学习笔记 · Diffusion Transformer</h3>
+                            <p>把扩散模型的 U-Net 换成 Transformer：patchify、adaLN-Zero 条件注入、CFG，以及视频生成里的时空 token 与 factorized attention；配 4 张示意图。</p>
+                            <div class="proj-tags">
+                                <span class="proj-tag">DiT</span>
+                                <span class="proj-tag">Diffusion</span>
+                                <span class="proj-tag">视频生成</span>
+                                <span class="proj-tag">图文笔记</span>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <a href="blog/post.html?p=dit" class="proj-link" style="background:linear-gradient(135deg,#38bdf8,#6366f1);">阅读笔记 <i class="fas fa-book"></i></a>
+                                <a href="https://github.com/lucky-money-account/repository_for_machine_learning/tree/Diffusion" target="_blank" class="proj-link" style="background:linear-gradient(135deg,#6366f1,#0ea5e9);">Diffusion 专栏 <i class="fas fa-code-branch"></i></a>
                             </div>
                         </div>
                     </div>

@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "slug": "rl-bellman",
+      "title": "贝尔曼方程及其变种：从 V/Q 到最优策略",
+      "date": "2026-12-07",
+      "summary": "从回报递归、V/Q 价值函数出发，整理贝尔曼期望方程与最优方程，并补上策略评估、策略迭代与价值迭代之间的关系。",
+      "tags": [
+        "强化学习",
+        "Bellman",
+        "MDP"
+      ],
+      "file": "posts/rl-bellman.md"
+    },
+    {
       "slug": "dit",
       "title": "DiT：把扩散模型的 U-Net 换成 Transformer",
       "date": "2026-11-22",
